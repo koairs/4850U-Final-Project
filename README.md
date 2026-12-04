@@ -1,8 +1,10 @@
 # Bob the Ticket Master: Voice & Text Movie Booking Avatar
 
-**SOFE 4850U Final Project.** A browser-based conversational assistant ("Bob the Ticket Master") that books movie tickets through speech or typed text. An animated cinema-robot avatar reacts to the conversation as it listens, thinks, speaks and handles errors.
+**SOFE 4850U Final Project.**
 
-No frameworks, build step or backend: just HTML, CSS and vanilla JavaScript using the browser's Web Speech API.
+A browser-based conversational assistant ("Bob the Ticket Master") that books movie tickets through speech or typed text. An animated cinema-robot avatar reacts to the conversation as it listens, thinks, speaks and handles errors.
+
+No frameworks, build step or backend: just HTML, CSS and  JavaScript using the browser's Web Speech API.
 
 ---
 
@@ -51,8 +53,6 @@ The assistant collects six pieces of information in order, skipping any already 
 
 It then shows a summary for confirmation. On "yes" it issues a booking code (e.g. `RA-X7K2P`).
 
-> This demo uses the same showtimes for every date. Movies, showtimes and taken seats are defined in `data/movies.js`.
-
 ---
 
 ## Project structure
@@ -71,8 +71,6 @@ It then shows a summary for confirmation. On "yes" it issues a booking code (e.g
     └── avatar.js          # SVG robot avatar and its states
 ```
 
-Scripts are plain globals loaded in a fixed order in `index.html` (**data → avatar → ui → seatmap → voice → conversation → main**). Keep that order when adding files.
-
 ### How the conversation works
 
 `conversation.js` uses **slot filling**. A `booking` object holds the six slots, and after every message the assistant asks about the first one that's still empty. This lets users answer out of order, give several answers at once, or correct earlier answers.
@@ -85,23 +83,6 @@ Each message passes through `handleUserInput()`, which checks in order for:
 4. Multi-slot extraction (`extractAll`), falling back to the current slot's validator
 
 Dependent fields are cleared automatically: changing the movie clears the showtime, and changing the ticket count clears the seats.
-
----
-
-## Module contract
-
-These functions are shared between modules. **Do not change signatures without telling the rest of the team.**
-
-| Module | Function | Notes |
-|---|---|---|
-| avatar | `setAvatarState(state)` | `"idle"`, `"listening"`, `"thinking"`, `"speaking"`, `"error"`; invalid states are ignored |
-| conversation | `handleUserInput(text, source)` | `source` is `"voice"` or `"text"` |
-| voice | `speak(text, onEnd?)` | |
-| voice | `startListening(onResult, onError?)` / `stopListening()` | `onError(code)`, e.g. `"no-speech"` |
-| ui | `addMessage(sender, text, quickReplies?)` | `sender` is `"avatar"` or `"user"` |
-| ui | `setStatus(text)`, `showHeard(text)`, `setProgress(step, total, label)`, `showSummary(booking)` | |
-
-The avatar's mouth animation while speaking is an activity indicator, not lip sync.
 
 ---
 
