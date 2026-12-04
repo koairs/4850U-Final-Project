@@ -4,8 +4,6 @@
 
 A browser-based conversational assistant ("Bob the Ticket Master") that books movie tickets through speech or typed text. An animated cinema-robot avatar reacts to the conversation as it listens, thinks, speaks and handles errors.
 
-No frameworks, build step or backend: just HTML, CSS and  JavaScript using the browser's Web Speech API.
-
 ---
 
 ## Quick start
